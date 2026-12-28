@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e33' d='M1 3h7l8 18 8-18h7L19 30h-6z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VANTA MOTORSPORT — Производство спорткаров и 3D-шоурум</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+
 <style>
 :root {
   --bg: #0b090a;
@@ -338,12 +338,12 @@ footer {
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    "three": "./three/build/three.module.min.js",
+    "three/addons/": "./three/examples/jsm/"
   }
 }
 </script>
-</head>
+<link rel="preload" href="manrope.ttf" as="font" type="font/ttf" crossorigin><link rel="modulepreload" href="./three/build/three.module.min.js"><link rel="stylesheet" href="refine.css?v=3"></head>
 <body>
 
 <div id="scrollProg"></div>
@@ -364,12 +364,12 @@ footer {
 <main>
   <section class="hero">
     <div class="hero-copy">
-      <h1>VANTA MOTORSPORT</h1>
+      <h1>VANTA <em>R</em></h1>
       <p>
-        Инженерное ателье и мелкосерийное производство карбоновых спорткаров. Меняйте цвет прямо здесь или откройте полный 3D-шоурум для детальной сборки.
+        Четыре спорткара. Выберите цвет, обвес и отделку салона в 3D.
       </p>
       <div class="hero-swatches">
-        <span class="hero-sw-lbl">Цвет на подиуме:</span>
+        <span class="hero-sw-lbl">Цвет кузова</span>
         <button class="hero-sw active" type="button" data-hex="#9e1b20" style="background:#a81c22" aria-label="Кармин"></button>
         <button class="hero-sw" type="button" data-hex="#b84814" style="background:#c24d18" aria-label="Янтарь"></button>
         <button class="hero-sw" type="button" data-hex="#282a30" style="background:#34363c" aria-label="Карбон"></button>
@@ -382,7 +382,7 @@ footer {
     </div>
     <div class="hero-3d">
       <canvas id="heroCanvas"></canvas>
-      <div class="hero-3d-hint">Вращайте 3D-модель мышью или касанием</div>
+      <div class="hero-3d-hint">Потяните в сторону, чтобы повернуть</div>
     </div>
   </section>
 
@@ -425,7 +425,7 @@ footer {
     <div class="grid-3">
       <div class="gal-card">
         <div class="gal-img-wrap">
-          <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062437_2a8444f8-f6f6-4207-8a98-89a8abfe8f20.png&w=1200&q=85" alt="Силуэт спорткара VANTA" loading="lazy">
+          <img src="view-0.webp" decoding="async" alt="Силуэт спорткара VANTA" loading="lazy">
         </div>
         <div class="gal-body">
           <h3>Аэродинамичный силуэт</h3>
@@ -434,7 +434,7 @@ footer {
       </div>
       <div class="gal-card">
         <div class="gal-img-wrap">
-          <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062440_a0501d36-5f4e-4989-a442-0e135e3a190c.png&w=1200&q=85" alt="Карбоновый кокпит VANTA" loading="lazy">
+          <img src="view-1.webp" decoding="async" alt="Карбоновый кокпит VANTA" loading="lazy">
         </div>
         <div class="gal-body">
           <h3>Гоночный кокпит</h3>
@@ -443,7 +443,7 @@ footer {
       </div>
       <div class="gal-card">
         <div class="gal-img-wrap">
-          <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062546_1bcd073a-21dc-4136-8987-3b376b5aa645.png&w=1200&q=85" alt="Отделка салона алькантарой" loading="lazy">
+          <img src="view-2.webp" decoding="async" alt="Отделка салона алькантарой" loading="lazy">
         </div>
         <div class="gal-body">
           <h3>Материалы салона</h3>
@@ -511,7 +511,7 @@ footer {
     <div class="grid-4">
       <div class="model-card">
         <div class="model-thumb">
-          <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062437_2a8444f8-f6f6-4207-8a98-89a8abfe8f20.png&w=900&q=85" alt="VANTA R" loading="lazy">
+          <img src="view-3.webp" decoding="async" alt="VANTA R" loading="lazy">
         </div>
         <div class="model-info">
           <div>
@@ -519,12 +519,12 @@ footer {
             <div class="model-sub">Среднемоторное купе</div>
             <div class="model-price">$ 189,000</div>
           </div>
-          <a href="showroom.html" class="model-link">Настроить в 3D-шоуруме →</a>
+          <a href="showroom.html?model=0" class="model-link">Настроить в 3D-шоуруме →</a>
         </div>
       </div>
       <div class="model-card">
         <div class="model-thumb">
-          <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062536_f2ef62ae-678c-4bbe-8709-72a2b92d65c3.png&w=900&q=85" alt="VANTA S" loading="lazy">
+          <img src="view-4.webp" decoding="async" alt="VANTA S" loading="lazy">
         </div>
         <div class="model-info">
           <div>
@@ -532,12 +532,12 @@ footer {
             <div class="model-sub">Широкий обвес Spec-D</div>
             <div class="model-price">$ 168,000</div>
           </div>
-          <a href="showroom.html" class="model-link">Настроить в 3D-шоуруме →</a>
+          <a href="showroom.html?model=1" class="model-link">Настроить в 3D-шоуруме →</a>
         </div>
       </div>
       <div class="model-card">
         <div class="model-thumb">
-          <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062537_5960ed82-0103-42e9-b21f-70447b19c036.png&w=900&q=85" alt="VANTA CF" loading="lazy">
+          <img src="view-5.webp" decoding="async" alt="VANTA CF" loading="lazy">
         </div>
         <div class="model-info">
           <div>
@@ -545,12 +545,12 @@ footer {
             <div class="model-sub">Карбон-серия A91-CF</div>
             <div class="model-price">$ 176,000</div>
           </div>
-          <a href="showroom.html" class="model-link">Настроить в 3D-шоуруме →</a>
+          <a href="showroom.html?model=2" class="model-link">Настроить в 3D-шоуруме →</a>
         </div>
       </div>
       <div class="model-card">
         <div class="model-thumb">
-          <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062538_dc38f3f7-adb0-4614-844f-1db89777eb04.png&w=900&q=85" alt="VANTA X" loading="lazy">
+          <img src="view-6.webp" decoding="async" alt="VANTA X" loading="lazy">
         </div>
         <div class="model-info">
           <div>
@@ -558,7 +558,7 @@ footer {
             <div class="model-sub">Концепт-гиперкар</div>
             <div class="model-price">$ 340,000</div>
           </div>
-          <a href="showroom.html" class="model-link">Настроить в 3D-шоуруме →</a>
+          <a href="showroom.html?model=3" class="model-link">Настроить в 3D-шоуруме →</a>
         </div>
       </div>
     </div>
@@ -601,10 +601,11 @@ footer {
 
 <script type="module">
 import * as THREE from 'three';
+import {makeRenderer,lite,lighten,fileFor,preloadModel} from './performance.js?v=5';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 // Scroll progress & reveal
 const prog = document.getElementById('scrollProg');
@@ -637,66 +638,40 @@ function resizeBg() {
 window.addEventListener('resize', resizeBg);
 resizeBg();
 
-function drawBg(t) {
-  if (document.hidden) { requestAnimationFrame(drawBg); return; }
-  bgCtx.clearRect(0, 0, bgW, bgH);
-  const s = t * 0.0003;
-  const g1 = bgCtx.createRadialGradient(
-    bgW * (0.72 + Math.sin(s) * 0.08), bgH * (0.24 + Math.cos(s * 0.8) * 0.06), 0,
-    bgW * 0.72, bgH * 0.24, Math.max(bgW, bgH) * 0.65
-  );
-  g1.addColorStop(0, 'rgba(196, 42, 42, 0.24)');
-  g1.addColorStop(0.55, 'rgba(110, 22, 26, 0.09)');
-  g1.addColorStop(1, 'rgba(11, 9, 10, 0)');
-  bgCtx.fillStyle = g1;
-  bgCtx.fillRect(0, 0, bgW, bgH);
-
-  const g2 = bgCtx.createRadialGradient(
-    bgW * (0.22 + Math.cos(s * 0.7) * 0.06), bgH * (0.75 + Math.sin(s * 0.9) * 0.05), 0,
-    bgW * 0.22, bgH * 0.75, Math.max(bgW, bgH) * 0.55
-  );
-  g2.addColorStop(0, 'rgba(160, 44, 48, 0.16)');
-  g2.addColorStop(1, 'rgba(11, 9, 10, 0)');
-  bgCtx.fillStyle = g2;
-  bgCtx.fillRect(0, 0, bgW, bgH);
-
-  for (const m of motes) {
-    m.x = (m.x + m.vx + 1) % 1;
-    m.y = (m.y + m.vy + 1) % 1;
-    bgCtx.fillStyle = `rgba(244, 241, 239, ${m.a})`;
-    bgCtx.beginPath();
-    bgCtx.arc(m.x * bgW, m.y * bgH, m.r, 0, Math.PI * 2);
-    bgCtx.fill();
-  }
-  requestAnimationFrame(drawBg);
-}
-requestAnimationFrame(drawBg);
-
+bgCanvas.style.display='none'
 // Live 3D Hero Showroom Preview
 const canvas = document.getElementById('heroCanvas');
 const wrap = canvas.parentElement;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+let renderer
+try{renderer=makeRenderer(canvas,true)}catch{
+  wrap.querySelector('.hero-3d-hint').textContent='Предпросмотр модели'
+  canvas.style.background='center / cover url(view-3.webp)'
+}
+if(renderer){preloadModel('./2017_lotus_exige_cup_380.glb');
 const isMobile = window.innerWidth <= 768;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite?.73:isMobile?1.15:1.25));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !lite;renderer.shadowMap.autoUpdate=false;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-const pmrem = new THREE.PMREMGenerator(renderer);
+if(!lite){const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.75;
+scene.environmentIntensity = 0.75;pmrem.dispose()}else renderer.toneMapping=THREE.NoToneMapping;
 
 const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
-camera.position.set(3.6, 1.45, 3.2);
+camera.position.set(4.2, 1.65, 3.7);
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.enablePan = false;
+if(isMobile){canvas.style.touchAction='pan-y';controls.minPolarAngle=controls.maxPolarAngle=Math.PI*.42}
 controls.enableZoom = false;
-controls.autoRotate = true;
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+controls.autoRotate = !lite&&!motion.matches
+motion.onchange=()=>controls.autoRotate=!lite&&!motion.matches
 controls.autoRotateSpeed = 0.9;
 controls.minPolarAngle = Math.PI * 0.25;
 controls.maxPolarAngle = Math.PI * 0.48;
@@ -740,15 +715,12 @@ document.querySelectorAll('.hero-sw').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.hero-sw').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    heroPaintMat.color.set(btn.dataset.hex);
+    heroPaintMat.color.set(btn.dataset.hex);heroDirty=true;
   });
 });
 
-const draco = new DRACOLoader();
-draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
-const loader = new GLTFLoader();
-loader.setDRACOLoader(draco);
-loader.load('./2017_lotus_exige_cup_380.glb', gltf => {
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+loader.load(fileFor('./2017_lotus_exige_cup_380.glb'), gltf => {
   const car = gltf.scene;
   const box = new THREE.Box3().setFromObject(car);
   const sz = box.getSize(new THREE.Vector3());
@@ -760,7 +732,7 @@ loader.load('./2017_lotus_exige_cup_380.glb', gltf => {
   car.position.set(-c.x, -b2.min.y, -c.z);
   car.traverse(o => {
     if (!o.isMesh) return;
-    o.castShadow = true;
+    o.castShadow = true;if(o.material.transmission>0){o.material.transmission=0;o.material.transparent=true;o.material.opacity=.35;}
     const mn = o.material?.name || '';
     if (mn === 'badging_alpha' || mn === 'numberplate_alpha' || mn === 'brake_caliper_alpha' || mn.includes('alphaadd')) {
       o.visible = false;
@@ -770,14 +742,14 @@ loader.load('./2017_lotus_exige_cup_380.glb', gltf => {
       o.material = heroPaintMat;
     }
   });
-  scene.add(car);
+  scene.add(car);if(lite)lighten(scene);else lighten(car,true);renderer.shadowMap.needsUpdate=true;heroDirty=true;
 });
 
-function resize() {
+let heroDirty=true;function resize() {
   const w = wrap.clientWidth, h = wrap.clientHeight;
-  camera.aspect = w / Math.max(1, h);
+  camera.aspect = w / Math.max(1, h);camera.fov=Math.max(36,2*Math.atan(.465/camera.aspect)*180/Math.PI);
   camera.updateProjectionMatrix();
-  renderer.setSize(w, h, false);
+  renderer.setSize(w, h, false);heroDirty=true;
 }
 window.addEventListener('resize', resize);
 resize();
@@ -789,13 +761,20 @@ new IntersectionObserver(entries => {
 
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); heroVisible = false; });
 
-(function loop() {
-  if (heroVisible && !document.hidden) {
-    controls.update();
-    renderer.render(scene, camera);
+let last=0,dragging=false
+controls.addEventListener('start',()=>dragging=true)
+controls.addEventListener('end',()=>dragging=false)
+controls.addEventListener('change',()=>heroDirty=true)
+function loop(t){
+  if(heroVisible&&!document.hidden&&(dragging||t-last>=32)){
+    controls.update(Math.min(.05,(t-last)/1000))
+    last=t
+    if(heroDirty){heroDirty=false;renderer.render(scene, camera);}
   }
-  requestAnimationFrame(loop);
-})();
+  requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop)
+}
 </script>
 </body>
 </html>

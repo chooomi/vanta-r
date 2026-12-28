@@ -1,0 +1,30 @@
+@font-face{font-family:Manrope;src:url(./manrope.ttf);font-weight:200 800;font-display:swap}
+body{font-family:Manrope,Arial,sans-serif}
+.hero{background:radial-gradient(ellipse at 74% 42%,#581a2173,transparent 58%)}
+.hero h1{font:800 clamp(66px,8.5vw,150px)/1 Manrope;letter-spacing:-.07em;white-space:nowrap}
+.hero h1 em{color:#ff453f;font-weight:600}
+.hero-copy p{max-width:37ch;color:#dbd3d4}
+.hero-sw{min-width:30px;min-height:30px}
+#dark .wc,.side-panel,.mc,#camBar{backdrop-filter:none;-webkit-backdrop-filter:none}
+#dark .wc{border:1px solid #ffffff30;background:#191719f5;border-radius:10px;box-shadow:none}
+#dark .wc.sel{background:#f7f3f0;color:#171419;border-color:#fff;box-shadow:inset 4px 0 #d42a28}
+.hdr .brand{text-decoration:none;color:inherit;white-space:nowrap}
+#dark .wc-sub{font-size:13px;line-height:1.35}
+@media(min-width:1101px){#dark .wc{min-height:89px;padding:12px 16px}.side-panel{gap:9px}}
+@media(max-width:700px){.hero h1{font-size:17vw}.hero-3d{max-height:42svh}
+#dark .side-panel{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+#dark .side-panel .wc{flex:0 0 46%;scroll-snap-align:start;min-height:112px;gap:6px;padding:10px}
+#dark .wc-title{font-size:14px}#dark .wc-sub{font-size:12px}#dark .wc-tag{font-size:11px}
+#dark .wc-right{flex-direction:row;align-items:center;gap:6px}#dark .wc-check{font-size:10px}
+#dark .side-panel.active-step{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:0s!important}}
+
+#camBar{padding:4px;background:#161518eb;border:1px solid #ffffff27;border-radius:22px;gap:2px;max-width:95vw;overflow:auto;scrollbar-width:none}#camBar button{font:600 13px Manrope;white-space:nowrap;cursor:pointer;background:none;color:#ece9ea;padding:9px 14px;border:0;border-radius:20px;transition:background .18s}#camBar button:hover{background:#ffffff20}#camBar button[aria-pressed=true]{color:#231d20;background:#fff}#closeDone[hidden]{display:none}@media(max-width:700px){#camBar button{padding:8px 7px;font-size:12px}#camBar{right:auto;width:max-content;max-width:calc(100vw - 24px)}.hero .hero-3d{height:34svh}}
+@media(max-width:700px){#camBar{width:calc(100vw - 24px);justify-content:space-between}#camBar button{font-size:clamp(10px,3vw,13px);padding:10px 1.1vw}#camBar button:last-child{font-size:18px;padding:4px 7px}}
+#dark #camBar{width:fit-content;right:auto;justify-content:flex-start;gap:1px;padding:2px;max-width:calc(100vw - 24px);height:auto;min-height:0}#camBar button{padding:7px 10px;font-size:12px;line-height:1.35;flex:none}#camBar button:last-child{padding:4px 8px;font-size:16px}#dark .pill-nav{--pn-blur:none}@media(max-width:700px){#dark #camBar{left:12px;top:98px}#camBar button{font-size:clamp(10px,2.95vw,12px);padding:8px clamp(4px,1.35vw,8px)}}
+
+.quality-link{position:absolute;z-index:9;left:44px;bottom:22px;border:1px solid #ffffff40;background:#141417db;color:#fff;padding:9px 14px;border-radius:20px;font-size:12px;text-decoration:none}
+.quality-link:hover{background:#353539}
+@media(max-width:1100px){.quality-link{left:auto;right:18px;top:155px;bottom:auto}}
+@media(max-width:700px){.quality-link{top:139px;right:12px;padding:7px 10px;font-size:11px}}
+@media(max-height:520px){.quality-link{display:none}}
