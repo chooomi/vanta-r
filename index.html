@@ -638,6 +638,7 @@ window.addEventListener('resize', resizeBg);
 resizeBg();
 
 function drawBg(t) {
+  if (document.hidden) { requestAnimationFrame(drawBg); return; }
   bgCtx.clearRect(0, 0, bgW, bgH);
   const s = t * 0.0003;
   const g1 = bgCtx.createRadialGradient(
@@ -675,7 +676,8 @@ requestAnimationFrame(drawBg);
 const canvas = document.getElementById('heroCanvas');
 const wrap = canvas.parentElement;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const isMobile = window.innerWidth <= 768;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 renderer.shadowMap.enabled = true;
@@ -703,7 +705,7 @@ controls.target.set(0, 0.52, 0);
 const key = new THREE.DirectionalLight(0xfff5ec, 2.5);
 key.position.set(4.5, 6.5, 4.0);
 key.castShadow = true;
-key.shadow.mapSize.set(1024, 1024);
+key.shadow.mapSize.set(isMobile ? 512 : 1024, isMobile ? 512 : 1024);
 scene.add(key);
 
 const fill = new THREE.DirectionalLight(0xdce8ff, 1.35);
@@ -780,9 +782,18 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
+let heroVisible = true;
+new IntersectionObserver(entries => {
+  heroVisible = entries[0]?.isIntersecting ?? true;
+}, { threshold: 0.05 }).observe(wrap);
+
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); heroVisible = false; });
+
 (function loop() {
-  controls.update();
-  renderer.render(scene, camera);
+  if (heroVisible && !document.hidden) {
+    controls.update();
+    renderer.render(scene, camera);
+  }
   requestAnimationFrame(loop);
 })();
 </script>

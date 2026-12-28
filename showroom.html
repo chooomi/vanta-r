@@ -1884,12 +1884,20 @@ function initThree() {
     state.webglOk = false;
     return false;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const isMob = window.innerWidth <= 768;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMob ? 1.25 : 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.domElement.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    state.webglOk = false;
+    $('glWrap').style.display = 'none';
+    $('camBar').style.display = 'none';
+    $('fallback2d').classList.add('show');
+  });
   glWrap.appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
@@ -2352,17 +2360,22 @@ function buildAddons(box, modelIdx = 0) {
   carRoot.add(aeroGT3);
 }
 
+let sharedDraco = null, sharedGltf = null, activeLoadToken = 0;
 function loadCarGLB(modelIdx = state.model) {
+  const token = ++activeLoadToken;
   return new Promise((resolve, reject) => {
-    const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
-    const loader = new GLTFLoader();
-    loader.setDRACOLoader(dracoLoader);
+    if (!sharedDraco) {
+      sharedDraco = new DRACOLoader();
+      sharedDraco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+      sharedGltf = new GLTFLoader();
+      sharedGltf.setDRACOLoader(sharedDraco);
+    }
 
     const modelSpec = MODELS[modelIdx] || MODELS[0];
-    loader.load(
+    sharedGltf.load(
       modelSpec.file,
       gltf => {
+        if (token !== activeLoadToken) return;
         if (carModel) {
           carRoot.remove(carModel);
           carModel.traverse(o => {
@@ -4164,7 +4177,7 @@ function animate(now) {
     const rem = (wheelSpinEnd - now) / 650;
     glbWheels.forEach(wg => { wg.rotation.x = -rem * Math.PI * 2; });
   }
-  if (state.webglOk && renderer) {
+  if (state.webglOk && renderer && !document.hidden && state.step !== 'finish') {
     if (!camAnim) controls.update();
     renderer.render(scene, camera);
   }
@@ -4193,7 +4206,7 @@ async function start() {
     controls.update();
     layout();
     setStep('models');
-    await document.fonts.ready;
+    await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
     $('loaderBar').style.width = '100%';
     $('loader').classList.add('hidden');
     requestAnimationFrame(animate);
